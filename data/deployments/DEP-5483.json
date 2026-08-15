@@ -1,0 +1,22 @@
+{
+  "deployment_id": "DEP-5483",
+  "service": "student-profile",
+  "environment": "production",
+  "deployed_at": "2026-08-14T09:15:00Z",
+  "deployed_by": "john.doe",
+  "version": "1.8.3",
+  "previous_version": "1.8.2",
+  "commit_id": "def4567abc8901",
+  "previous_commit_id": "bcd1234efg5678",
+  "pull_request_id": "PR-419",
+  "status": "deployed",
+  "pipeline_url": "https://ci.internal.example.com/pipelines/88419",
+  "changes_summary": "Bug fix: Profile update validation — reject empty display name",
+  "changed_files": [
+    "src/main/java/com/example/profile/service/ProfileService.java",
+    "src/test/java/com/example/profile/service/ProfileServiceTest.java"
+  ],
+  "rollback_available": true,
+  "rollback_deployment_id": "DEP-5479",
+  "config_changes": {}
+}

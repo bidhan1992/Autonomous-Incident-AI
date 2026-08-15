@@ -1,0 +1,23 @@
+{
+  "deployment_id": "DEP-5484",
+  "service": "authentication",
+  "environment": "production",
+  "deployed_at": "2026-08-13T14:30:00Z",
+  "deployed_by": "alice.wong",
+  "version": "3.2.1",
+  "previous_version": "3.2.0",
+  "commit_id": "ghi7890jkl1234",
+  "previous_commit_id": "mno5678pqr9012",
+  "pull_request_id": "PR-418",
+  "status": "deployed",
+  "pipeline_url": "https://ci.internal.example.com/pipelines/88418",
+  "changes_summary": "Security: Reduced JWT token expiry from 24h to 8h per security audit recommendation",
+  "changed_files": [
+    "src/main/java/com/example/auth/config/JwtConfig.java"
+  ],
+  "rollback_available": true,
+  "rollback_deployment_id": "DEP-5476",
+  "config_changes": {
+    "jwt.expiry.hours": {"before": 24, "after": 8}
+  }
+}

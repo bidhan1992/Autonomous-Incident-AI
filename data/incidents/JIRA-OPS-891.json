@@ -1,0 +1,22 @@
+{
+  "incident_id": "JIRA-OPS-891",
+  "source_system": "jira",
+  "source_url": "https://yourcompany.atlassian.net/browse/OPS-891",
+  "service": "unknown",
+  "severity": "P1",
+  "description": "Course catalog DB connection not released after ORM upgrade",
+  "root_cause": "SQLAlchemy 2.0 upgrade changed default session scoping. Sessions were no longer automatically closed after request in async context, causing connection pool to slowly fill with unreleased connections over 4 hours until exhaustion.",
+  "resolution": "Added explicit session.close() in FastAPI dependency cleanup and configured pool_pre_ping=True to detect stale connections. Also reduced pool_size from 20 to 15 and added pool_timeout=10s.",
+  "resolution_type": "deployment",
+  "occurred_at": "2025-01-14T09:00:00.000+0000",
+  "resolved_at": "2025-01-14T11:30:00.000+0000",
+  "tags": [
+    "incident",
+    "database",
+    "orm",
+    "connection-pool",
+    "jira"
+  ],
+  "lessons_learned": "ORM major version upgrades must include session lifecycle regression tests under sustained load.",
+  "assigned_to": "jane.smith"
+}

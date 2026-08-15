@@ -1,0 +1,50 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.13.0
+    container_name: incident-ai-opensearch
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true    # enable in production with proper certs
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+      - "9600:9600"  # Performance Analyzer
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: incident-ai-postgres
+    environment:
+      POSTGRES_DB: incident_ai
+      POSTGRES_USER: incident_ai
+      POSTGRES_PASSWORD: incident_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: incident-ai-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATA_PATH: /app/data
+      OPENSEARCH_HOST: opensearch
+      OPENSEARCH_PORT: "9200"
+      OPENSEARCH_USE_SSL: "false"
+      RAG_ENABLED: "true"
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      - opensearch
+      - postgres
+
+volumes:
+  opensearch_data:
+  postgres_data:

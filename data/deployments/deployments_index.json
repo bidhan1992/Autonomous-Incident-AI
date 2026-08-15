@@ -1,0 +1,52 @@
+[
+  {
+    "deployment_id": "DEP-5482",
+    "service": "course-catalog",
+    "deployed_at": "2026-08-14T10:27:00Z",
+    "version": "2.14.1",
+    "previous_version": "2.14.0",
+    "deployed_by": "jane.smith",
+    "status": "deployed",
+    "changes_summary": "Performance optimization: HikariCP connection pool configuration updated (maxPoolSize: 20 -> 5)"
+  },
+  {
+    "deployment_id": "DEP-5481",
+    "service": "course-catalog",
+    "deployed_at": "2026-08-12T14:15:00Z",
+    "version": "2.14.0",
+    "previous_version": "2.13.9",
+    "deployed_by": "bob.chen",
+    "status": "deployed",
+    "changes_summary": "Feature: Added course prerequisite validation endpoint"
+  },
+  {
+    "deployment_id": "DEP-5483",
+    "service": "student-profile",
+    "deployed_at": "2026-08-14T09:15:00Z",
+    "version": "1.8.3",
+    "previous_version": "1.8.2",
+    "deployed_by": "john.doe",
+    "status": "deployed",
+    "changes_summary": "Bug fix: Profile update validation — reject empty display name"
+  },
+  {
+    "deployment_id": "DEP-5484",
+    "service": "authentication",
+    "deployed_at": "2026-08-13T14:30:00Z",
+    "version": "3.2.1",
+    "previous_version": "3.2.0",
+    "deployed_by": "alice.wong",
+    "status": "deployed",
+    "changes_summary": "Security: Reduced JWT token expiry from 24h to 8h"
+  },
+  {
+    "deployment_id": "DEP-5480",
+    "service": "enrollment",
+    "deployed_at": "2026-08-11T11:00:00Z",
+    "version": "2.5.1",
+    "previous_version": "2.5.0",
+    "deployed_by": "sara.lee",
+    "status": "deployed",
+    "changes_summary": "Improvement: Add retry logic for upstream course-catalog calls"
+  }
+]

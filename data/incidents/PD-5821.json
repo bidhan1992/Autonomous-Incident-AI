@@ -1,0 +1,21 @@
+{
+  "incident_id": "PD-5821",
+  "source_system": "pagerduty",
+  "source_url": "https://app.pagerduty.com/incidents/PT001",
+  "service": "notification",
+  "severity": "P1",
+  "description": "Notification service SQS backlog exhausted \u2014 delivery failures",
+  "root_cause": "SQS consumer thread pool exhausted due to unhandled MessageGroupId collision \u2014 all 50 consumer threads blocked on a single FIFO queue message that kept failing and re-appearing.",
+  "resolution": "Increased consumer thread pool from 50 to 200, added dead-letter queue with max receive count = 3. Backlog cleared in 85 minutes.",
+  "resolution_type": "deployment",
+  "occurred_at": "2024-10-08T11:15:00Z",
+  "resolved_at": "2024-10-08T12:40:00Z",
+  "duration_minutes": null,
+  "tags": [
+    "notification",
+    "high",
+    "pagerduty"
+  ],
+  "lessons_learned": "FIFO queues require DLQ configuration to prevent single failing messages from blocking all consumers.",
+  "assigned_to": "bob.chen"
+}

@@ -1,0 +1,22 @@
+{
+  "service": "authentication",
+  "description": "Issues and validates JWT tokens. Manages user sessions via Redis. All services depend on this for request authentication.",
+  "team": "platform-security-team",
+  "language": "Java 17 / Spring Security",
+  "repository": "github.com/example/authentication",
+  "upstream_dependencies": ["postgres-auth", "redis-sessions", "ldap-idp"],
+  "downstream_consumers": ["course-catalog", "enrollment", "student-profile", "notification"],
+  "databases": [
+    {"name": "postgres-auth", "type": "PostgreSQL 15", "connection_pool": "HikariCP"}
+  ],
+  "caches": [
+    {"name": "redis-sessions", "type": "Redis 7", "host": "redis://cache-01.internal:6379/0", "maxmemory": "512MB"}
+  ],
+  "slo": {
+    "availability": "99.99%",
+    "p99_latency_ms": 50,
+    "error_rate_threshold_pct": 0.1
+  },
+  "on_call": "security-team-oncall@example.com",
+  "runbooks": ["authentication-failure", "redis-failure"]
+}

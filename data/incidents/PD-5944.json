@@ -1,0 +1,21 @@
+{
+  "incident_id": "PD-5944",
+  "source_system": "pagerduty",
+  "source_url": "https://app.pagerduty.com/incidents/PT002",
+  "service": "authentication",
+  "severity": "P1",
+  "description": "Authentication service elevated latency cascading to course-catalog",
+  "root_cause": "JWT validation introduced a synchronous RSA key refresh every 60 seconds that held a global lock, causing p99 latency to spike to 4.2s. Downstream services (course-catalog, enrollment) timed out waiting for auth validation.",
+  "resolution": "Changed RSA key refresh to async background thread, no lock held during validation. Latency normalised within 2 minutes of deployment.",
+  "resolution_type": "deployment",
+  "occurred_at": "2024-11-22T08:30:00Z",
+  "resolved_at": "2024-11-22T09:15:00Z",
+  "duration_minutes": null,
+  "tags": [
+    "authentication",
+    "high",
+    "pagerduty"
+  ],
+  "lessons_learned": "",
+  "assigned_to": "alice.wong"
+}

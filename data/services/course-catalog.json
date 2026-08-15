@@ -1,0 +1,22 @@
+{
+  "service": "course-catalog",
+  "description": "Serves the course catalog — browse, search, and retrieve course metadata. Used by students, advisors, and the enrollment service.",
+  "team": "catalog-team",
+  "language": "Java 17 / Spring Boot 3",
+  "repository": "github.com/example/course-catalog",
+  "upstream_dependencies": ["postgres-primary", "redis-cache", "elasticsearch"],
+  "downstream_consumers": ["enrollment", "student-profile", "recommendation-engine"],
+  "databases": [
+    {"name": "postgres-primary", "type": "PostgreSQL 15", "connection_pool": "HikariCP"}
+  ],
+  "caches": [
+    {"name": "redis-cache", "type": "Redis 7", "host": "redis://cache-01.internal:6379/1"}
+  ],
+  "slo": {
+    "availability": "99.9%",
+    "p99_latency_ms": 500,
+    "error_rate_threshold_pct": 1.0
+  },
+  "on_call": "catalog-team-oncall@example.com",
+  "runbooks": ["db-connection-pool-exhaustion", "bad-deployment-rollback"]
+}

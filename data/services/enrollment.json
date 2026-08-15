@@ -1,0 +1,20 @@
+{
+  "service": "enrollment",
+  "description": "Handles course enrollment for students. Validates course availability via course-catalog and sends confirmation via notification service.",
+  "team": "enrollment-team",
+  "language": "Python 3.12 / FastAPI",
+  "repository": "github.com/example/enrollment",
+  "upstream_dependencies": ["course-catalog", "notification", "postgres-enrollment"],
+  "downstream_consumers": ["student-profile", "reporting-service"],
+  "databases": [
+    {"name": "postgres-enrollment", "type": "PostgreSQL 15", "connection_pool": "asyncpg"}
+  ],
+  "caches": [],
+  "slo": {
+    "availability": "99.9%",
+    "p99_latency_ms": 2000,
+    "error_rate_threshold_pct": 1.0
+  },
+  "on_call": "enrollment-team-oncall@example.com",
+  "runbooks": ["downstream-latency", "bad-deployment-rollback"]
+}

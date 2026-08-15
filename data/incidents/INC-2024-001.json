@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-2024-001",
+  "service": "course-catalog",
+  "severity": "P1",
+  "description": "Course Catalog API returning HTTP 5xx errors — database connection pool exhausted. 847 connection timeout errors in 15 minutes.",
+  "root_cause": "HikariCP max pool size reduced from 20 to 8 in deployment DEP-4891. Production load (avg 150 concurrent requests) requires minimum 12 connections. Pool exhausted causing all requests to time out.",
+  "resolution": "Rolled back deployment DEP-4891. Restored maxPoolSize=20. Error rate dropped from 22% to 0.3% within 90 seconds.",
+  "resolution_type": "rollback_deployment",
+  "rollback_deployment_id": "DEP-4891",
+  "occurred_at": "2024-03-15T14:22:00Z",
+  "resolved_at": "2024-03-15T14:51:00Z",
+  "duration_minutes": 29,
+  "impact": "Course browsing and enrollment unavailable for ~30 minutes. ~3,400 users affected.",
+  "tags": ["database", "connection-pool", "hikaricp", "deployment", "rollback", "pool-exhaustion"],
+  "lessons_learned": "Add connection pool configuration validation to CI pipeline. Minimum pool size should be load-tested before deployment. Staging environment does not reflect production connection concurrency.",
+  "follow_up_actions": [
+    "Add HikariCP pool size validation in deployment pipeline",
+    "Set up alerting for pool utilisation > 80%",
+    "Document minimum pool size requirements in DB runbook"
+  ]
+}

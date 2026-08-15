@@ -1,0 +1,20 @@
+{
+  "service": "notification",
+  "description": "Sends email, SMS and push notifications. Used by enrollment service for confirmation messages.",
+  "team": "platform-team",
+  "language": "Node.js 20 / Express",
+  "repository": "github.com/example/notification",
+  "upstream_dependencies": ["postgres-notifications", "ses-aws", "twilio"],
+  "downstream_consumers": ["enrollment"],
+  "databases": [
+    {"name": "postgres-notifications", "type": "PostgreSQL 15"}
+  ],
+  "caches": [],
+  "slo": {
+    "availability": "99.5%",
+    "p99_latency_ms": 5000,
+    "error_rate_threshold_pct": 2.0
+  },
+  "on_call": "platform-team-oncall@example.com",
+  "runbooks": ["downstream-latency"]
+}

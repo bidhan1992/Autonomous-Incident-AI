@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-2024-002",
+  "service": "authentication",
+  "severity": "P1",
+  "description": "Authentication service returning 503 errors. Users unable to log in. Redis cache showing high eviction rate and memory pressure.",
+  "root_cause": "Redis memory limit reached (maxmemory=512MB). High traffic event caused cache to fill. Redis evicted active session tokens using allkeys-lru policy, invalidating live user sessions.",
+  "resolution": "Purged stale cache keys via redis-cli. Increased Redis maxmemory to 2GB. Restarted auth service to clear in-memory token cache.",
+  "resolution_type": "purge_cache",
+  "occurred_at": "2024-06-20T09:45:00Z",
+  "resolved_at": "2024-06-20T10:18:00Z",
+  "duration_minutes": 33,
+  "impact": "Authentication unavailable for 33 minutes. ~12,000 active sessions invalidated.",
+  "tags": ["redis", "cache", "memory", "eviction", "authentication", "session"],
+  "lessons_learned": "Redis maxmemory should be sized with 30% headroom above peak usage. Monitor eviction rate as a leading indicator.",
+  "follow_up_actions": [
+    "Increase Redis memory to 2GB in all environments",
+    "Add eviction rate alert at threshold > 100/min",
+    "Implement session token refresh before eviction"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "service": "student-profile",
+  "description": "Manages student profile data — personal information, academic history, and preferences.",
+  "team": "student-experience-team",
+  "language": "Python 3.12 / Django",
+  "repository": "github.com/example/student-profile",
+  "upstream_dependencies": ["postgres-profiles", "course-catalog"],
+  "downstream_consumers": ["enrollment", "recommendation-engine"],
+  "databases": [
+    {"name": "postgres-profiles", "type": "PostgreSQL 15"}
+  ],
+  "caches": [],
+  "slo": {
+    "availability": "99.9%",
+    "p99_latency_ms": 300,
+    "error_rate_threshold_pct": 1.0
+  },
+  "on_call": "student-exp-oncall@example.com",
+  "runbooks": ["bad-deployment-rollback"]
+}

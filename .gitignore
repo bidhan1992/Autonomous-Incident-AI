@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment / secrets — NEVER commit these
+.env
+*.env.local
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LangGraph checkpoints (in-memory, not persisted)
+*.db
+
+# Large data files — keep structure, ignore generated files
+data/logs/**/*.jsonl
+data/metrics/**/*.json
+!data/logs/.gitkeep
+!data/metrics/.gitkeep
+
+# Keep simulated base data (runbooks, deployments, incidents, services)
+# data/deployments/, data/incidents/, data/runbooks/, data/services/ are committed
+
+# Docker
+docker/

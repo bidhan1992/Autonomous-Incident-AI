@@ -1,0 +1,21 @@
+{
+  "incident_id": "GH-312",
+  "source_system": "github_issues",
+  "source_url": "https://github.com/example/enrollment/issues/312",
+  "service": "enrollment",
+  "severity": "P2",
+  "description": "Enrollment service memory leak \u2014 OOM kills every 6 hours",
+  "root_cause": "PDF export library (iText 7.1.14) holds file handles open after completion when called concurrently. Under load (>50 concurrent PDF requests), heap grows at ~80MB/hour. JVM never reclaims handles due to incorrect finalisation.",
+  "resolution": "Upgraded iText to 7.2.3 which fixes the file handle leak. Added heap monitoring alert at 80% usage. Pod memory limit increased to 2GB as interim.",
+  "resolution_type": "deployment",
+  "occurred_at": "2024-09-03T07:45:00Z",
+  "resolved_at": "2024-09-03T14:20:00Z",
+  "tags": [
+    "P2",
+    "memory",
+    "enrollment",
+    "github_issues"
+  ],
+  "lessons_learned": "PDF libraries should be load-tested concurrently, not just sequentially. Heap growth over time is a strong indicator of a file handle or object leak.",
+  "reported_by": "sara.lee"
+}

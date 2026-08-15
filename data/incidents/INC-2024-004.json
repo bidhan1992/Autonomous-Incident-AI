@@ -1,0 +1,21 @@
+{
+  "incident_id": "INC-2024-004",
+  "service": "student-profile",
+  "severity": "P2",
+  "description": "Student profile service throwing NullPointerException on profile updates. Feature flag 'enable_new_profile_editor_v2' was enabled in production but the new code path has a bug with null address fields.",
+  "root_cause": "Feature flag 'enable_new_profile_editor_v2' was accidentally enabled in production (intended for 10% canary). The v2 editor code path does not handle null optional address fields, causing NPE on profile saves.",
+  "resolution": "Disabled feature flag 'enable_new_profile_editor_v2' via feature flag management console. Errors immediately stopped.",
+  "resolution_type": "disable_feature_flag",
+  "feature_flag": "enable_new_profile_editor_v2",
+  "occurred_at": "2024-09-05T11:00:00Z",
+  "resolved_at": "2024-09-05T11:22:00Z",
+  "duration_minutes": 22,
+  "impact": "Profile updates failed for ~2,400 users over 22 minutes.",
+  "tags": ["feature-flag", "null-pointer", "student-profile", "deployment", "canary"],
+  "lessons_learned": "Feature flag rollout percentage should be validated in pipeline. Canary flags should never default to 100% in production.",
+  "follow_up_actions": [
+    "Add null safety to profile editor v2",
+    "Implement flag rollout validation in deployment pipeline",
+    "Create alert for sudden error rate increase on feature flag toggle"
+  ]
+}

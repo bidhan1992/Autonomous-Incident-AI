@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-2024-003",
+  "service": "enrollment",
+  "severity": "P2",
+  "description": "Enrollment service response times elevated to 45s p99. Enrollment failures for new course registrations. Downstream notification service showing high latency.",
+  "root_cause": "Notification service experienced database lock contention due to a missing index on the notifications table. Enrollment service calls to notification-service blocked waiting for responses, causing upstream cascade.",
+  "resolution": "Added missing index on notifications table: CREATE INDEX CONCURRENTLY idx_notifications_user_id ON notifications(user_id). Notification service latency normalised. Enrollment service recovered.",
+  "resolution_type": "none",
+  "occurred_at": "2024-08-10T15:30:00Z",
+  "resolved_at": "2024-08-10T16:15:00Z",
+  "duration_minutes": 45,
+  "impact": "~800 enrollment attempts failed or timed out. No data loss.",
+  "tags": ["downstream-latency", "database", "index", "cascade", "notification", "enrollment"],
+  "lessons_learned": "Circuit breakers should be implemented on enrollment→notification calls. Database query analysis should be part of deployment checklist.",
+  "follow_up_actions": [
+    "Add circuit breaker pattern to enrollment service for notification calls",
+    "Add slow query monitoring to notification service DB",
+    "Create runbook for downstream latency cascade"
+  ]
+}

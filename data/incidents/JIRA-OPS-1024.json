@@ -1,0 +1,23 @@
+{
+  "incident_id": "JIRA-OPS-1024",
+  "source_system": "jira",
+  "source_url": "https://yourcompany.atlassian.net/browse/OPS-1024",
+  "service": "course-catalog",
+  "severity": "P2",
+  "description": "Course catalog Redis cache key collision causing stale course data",
+  "root_cause": "Cache key generation function did not include tenant ID, causing courses from tenant A to overwrite courses from tenant B when both had courses with the same course_id (e.g. CS101). Affected ~2% of multi-tenant API calls.",
+  "resolution": "Updated cache key to include tenant_id prefix: f'course:{tenant_id}:{course_id}'. Flushed entire Redis cache.",
+  "resolution_type": "deployment",
+  "occurred_at": "2025-02-20T14:00:00.000+0000",
+  "resolved_at": "2025-02-20T15:45:00.000+0000",
+  "tags": [
+    "incident",
+    "cache",
+    "redis",
+    "multi-tenant",
+    "course-catalog",
+    "jira"
+  ],
+  "lessons_learned": "Cache key design must be reviewed for all multi-tenant resources. Add tenant isolation integration tests.",
+  "assigned_to": "bob.chen"
+}

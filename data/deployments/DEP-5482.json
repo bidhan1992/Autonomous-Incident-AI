@@ -1,0 +1,29 @@
+{
+  "deployment_id": "DEP-5482",
+  "service": "course-catalog",
+  "environment": "production",
+  "deployed_at": "2026-08-14T10:27:00Z",
+  "deployed_by": "jane.smith",
+  "version": "2.14.1",
+  "previous_version": "2.14.0",
+  "commit_id": "abc1234def5678",
+  "previous_commit_id": "xyz9876abc0123",
+  "pull_request_id": "PR-421",
+  "status": "deployed",
+  "pipeline_url": "https://ci.internal.example.com/pipelines/88421",
+  "changes_summary": "Performance optimization: HikariCP connection pool configuration updated (maxPoolSize: 20 -> 5, connectionTimeout: 30000ms)",
+  "changed_files": [
+    "src/main/resources/application.yml",
+    "src/main/java/com/example/catalog/config/DatabaseConfig.java"
+  ],
+  "rollback_available": true,
+  "rollback_deployment_id": "DEP-5481",
+  "config_changes": {
+    "spring.datasource.hikari.maximum-pool-size": {"before": 20, "after": 5},
+    "spring.datasource.hikari.minimum-idle": {"before": 5, "after": 2}
+  },
+  "pr_description": "Reduce DB connection pool size to align with recommended settings from the recent database rightsizing review. Target: 5 connections should be sufficient for average load.",
+  "approved_by": "tech.lead@example.com",
+  "test_environment": "staging",
+  "staging_duration_hours": 2
+}

@@ -1,0 +1,21 @@
+{
+  "incident_id": "GH-478",
+  "source_system": "github_issues",
+  "source_url": "https://github.com/example/student-profile/issues/478",
+  "service": "student-profile",
+  "severity": "P1",
+  "description": "Student profile 500s \u2014 feature flag rollout set to 100% in prod",
+  "root_cause": "Feature flag `enable_profile_v2_editor` was set to 100% rollout in production by a misconfigured CI pipeline step. The v2 editor code path has a null pointer exception when `address.region` is None (common for international students).",
+  "resolution": "Disabled feature flag via LaunchDarkly console. Errors stopped immediately. Fixed null handling in v2 editor. Re-enabled at 5% canary.",
+  "resolution_type": "deployment",
+  "occurred_at": "2024-12-11T15:00:00Z",
+  "resolved_at": "2024-12-11T15:35:00Z",
+  "tags": [
+    "P1",
+    "feature-flag",
+    "student-profile",
+    "github_issues"
+  ],
+  "lessons_learned": "CI pipeline should validate feature flag rollout percentages. Canary rollouts should never default to 100% in production.",
+  "reported_by": "john.doe"
+}

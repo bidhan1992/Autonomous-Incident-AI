@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-2024-005",
+  "service": "course-catalog",
+  "severity": "P2",
+  "description": "Course catalog memory usage growing steadily. OOM killer triggering pod restarts every 4-6 hours. PDF syllabus generation identified as the leaking subsystem.",
+  "root_cause": "Memory leak in PDF generation library (iTextPDF 7.1.x). PdfDocument objects were not being closed after generation due to missing finally block in SyllabusController. Each PDF request leaked ~8MB. Over 6h with 800 requests/h this accumulates to ~38GB.",
+  "resolution": "Deployed hotfix DEP-4920 wrapping PdfDocument in try-with-resources. Added explicit close() in finally block. Memory growth stopped after deployment.",
+  "resolution_type": "none",
+  "occurred_at": "2024-11-12T08:00:00Z",
+  "resolved_at": "2024-11-12T14:30:00Z",
+  "duration_minutes": 390,
+  "impact": "3 pod restarts, each causing ~2 min unavailability. Total ~6 min downtime.",
+  "tags": ["memory-leak", "pdf", "oom", "pod-restart", "course-catalog", "java"],
+  "lessons_learned": "Java resource leak detection should be enabled in testing. Add memory growth alerts. Review all IO resource handling in controllers.",
+  "follow_up_actions": [
+    "Enable -XX:+HeapDumpOnOutOfMemoryError in all JVMs",
+    "Add memory growth rate alert (> 5% per hour)",
+    "Add static analysis rule for unclosed resources"
+  ]
+}
